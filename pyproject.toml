@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pocketnode"
+version = "0.1.0"
+description = "Turn old smartphones into dedicated home-server status monitors or local security sensors."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+keywords = ["homelab", "smartphone", "monitoring", "security-sensor", "pwa", "self-hosted"]
+dependencies = []
+
+[project.optional-dependencies]
+metrics = ["psutil>=5.9"]
+
+[project.scripts]
+pocketnode = "pocketnode.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["pocketnode*"]
+
+[tool.setuptools.package-data]
+pocketnode = ["static/*"]
